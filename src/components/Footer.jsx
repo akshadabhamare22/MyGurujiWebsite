@@ -4,7 +4,9 @@ import {
   Mail,
   MapPin,
   Heart,
-  Flower2,
+  Smartphone,
+  Users,
+  CreditCard,
   ArrowRight,
 } from "lucide-react";
 
@@ -21,23 +23,36 @@ const Footer = () => {
   const quickLinks = [
     { label: isMarathi ? "मुख्यपृष्ठ" : "Home", href: "#home" },
     { label: isMarathi ? "आमच्याबद्दल" : "About Us", href: "#about" },
-    { label: isMarathi ? "गुरुजी ऑन डिमांड" : "Guruji On Demand", href: "#guruji" },
-    { label: isMarathi ? "ॲप झलक" : "App Preview", href: "#app-showcase" },
+    {
+      label: isMarathi ? "कसे काम करते" : "How It Works",
+      href: "#how-it-works",
+    },
+    {
+      label: isMarathi ? "गुरुजी ऑन डिमांड" : "Guruji On Demand",
+      href: "#guruji-profiles",
+    },
+    {
+      label: isMarathi ? "ॲप झलक" : "App Preview",
+      href: "#app-showcase",
+    },
     { label: isMarathi ? "संपर्क" : "Contact", href: "#contact" },
   ];
 
-  const services = [
+  const platformFeatures = [
     {
-      label: isMarathi ? "वैदिक परंपरा" : "Vedic Traditions",
-      href: "#guruji",
+      icon: Smartphone,
+      label: isMarathi ? "युजर ॲप" : "User App",
+      href: "#app-showcase",
     },
     {
-      label: isMarathi ? "योग्य मार्गदर्शन" : "Guided with Care",
-      href: "#guruji",
+      icon: Users,
+      label: isMarathi ? "गुरुजी ॲप" : "Guruji App",
+      href: "#app-showcase",
     },
     {
-      label: isMarathi ? "श्रद्धा आणि संस्कार" : "Faith & Values",
-      href: "#guruji",
+      icon: CreditCard,
+      label: isMarathi ? "कमिशन मॉडेल" : "Commission Model",
+      href: "#how-it-works",
     },
   ];
 
@@ -68,7 +83,9 @@ const Footer = () => {
               </div>
 
               <div>
-                <h2 className={`py-1 text-[22px] font-bold leading-[1.6] text-[#F5D9A8] ${marathiHeading}`}>
+                <h2
+                  className={`py-1 text-[22px] font-bold leading-[1.6] text-[#F5D9A8] ${marathiHeading}`}
+                >
                   {isMarathi ? "माझे गुरुजी" : "My Guruji"}
                 </h2>
 
@@ -80,10 +97,12 @@ const Footer = () => {
               </div>
             </a>
 
-            <p className={`max-w-xs text-[13px] font-medium leading-[1.9] text-[#D6C3B2] ${marathiFont}`}>
+            <p
+              className={`max-w-xs text-[13px] font-medium leading-[1.9] text-[#D6C3B2] ${marathiFont}`}
+            >
               {isMarathi
-                ? "आपल्या धार्मिक विधी आणि शुभ कार्यांसाठी योग्य गुरुजी शोधण्याचा एक सोपा आणि विश्वासार्ह मार्ग."
-                : "A simple and convenient way to find the right Guruji for your religious ceremonies."}
+                ? "गुरुजी आणि भक्तांना एकाच व्यासपीठावर आणणारे My Guruji ॲप. गुरुजींसाठी सबस्क्रिप्शन आणि भक्तांसाठी सोपे बुकिंग."
+                : "My Guruji connects Gurujis with devotees. Subscription plans for Gurujis and easy pooja booking for devotees."}
             </p>
 
             {/* Social Links */}
@@ -150,7 +169,9 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}>
+            <h3
+              className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}
+            >
               {isMarathi ? "महत्त्वाचे दुवे" : "Quick Links"}
             </h3>
 
@@ -172,30 +193,37 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Features (formerly Services) */}
+          {/* Platform Model (formerly Features) */}
           <div>
-            <h3 className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}>
-              {isMarathi ? "आमची वैशिष्ट्ये" : "Our Features"}
+            <h3
+              className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}
+            >
+              {isMarathi ? "आमचे मॉडेल" : "Our Model"}
             </h3>
 
             <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service.label}>
-                  <a
-                    href={service.href}
-                    className={`group inline-flex items-center gap-2 py-0.5 text-[13px] font-medium leading-[1.8] text-[#D6C3B2] transition-colors duration-300 hover:text-[#F5D9A8] ${marathiFont}`}
-                  >
-                    <Flower2 size={13} className="shrink-0 text-[#B98B54]" />
-                    {service.label}
-                  </a>
-                </li>
-              ))}
+              {platformFeatures.map((feature) => {
+                const Icon = feature.icon;
+                return (
+                  <li key={feature.label}>
+                    <a
+                      href={feature.href}
+                      className={`group inline-flex items-center gap-2 py-0.5 text-[13px] font-medium leading-[1.8] text-[#D6C3B2] transition-colors duration-300 hover:text-[#F5D9A8] ${marathiFont}`}
+                    >
+                      <Icon size={14} className="shrink-0 text-[#B98B54]" />
+                      {feature.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}>
+            <h3
+              className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}
+            >
               {isMarathi ? "संपर्क साधा" : "Get In Touch"}
             </h3>
 
@@ -206,7 +234,9 @@ const Footer = () => {
                 </div>
 
                 <div>
-                  <p className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+                  <p
+                    className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+                  >
                     {isMarathi ? "फोन नंबर" : "Phone Number"}
                   </p>
                   <a
@@ -224,7 +254,9 @@ const Footer = () => {
                 </div>
 
                 <div>
-                  <p className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+                  <p
+                    className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+                  >
                     {isMarathi ? "ईमेल" : "Email Address"}
                   </p>
                   <a
@@ -242,10 +274,14 @@ const Footer = () => {
                 </div>
 
                 <div>
-                  <p className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+                  <p
+                    className={`mb-0.5 text-[11px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+                  >
                     {isMarathi ? "ठिकाण" : "Location"}
                   </p>
-                  <p className={`text-[13px] font-semibold leading-[1.8] text-[#F1DFCB] ${marathiFont}`}>
+                  <p
+                    className={`text-[13px] font-semibold leading-[1.8] text-[#F1DFCB] ${marathiFont}`}
+                  >
                     {isMarathi ? "नाशिक, महाराष्ट्र" : "Nashik, Maharashtra"}
                   </p>
                 </div>
@@ -264,11 +300,15 @@ const Footer = () => {
 
         {/* Legal Links */}
         <div className="flex flex-col items-center justify-between gap-4 border-b border-[#D4B477]/20 py-5 md:flex-row">
-          <p className={`py-1 text-[12.5px] font-semibold leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+          <p
+            className={`py-1 text-[12.5px] font-semibold leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+          >
             {isMarathi ? "कायदेशीर माहिती" : "Legal Information"}
           </p>
 
-          <div className={`flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] leading-[1.9] text-[#D6C3B2] ${marathiFont}`}>
+          <div
+            className={`flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] leading-[1.9] text-[#D6C3B2] ${marathiFont}`}
+          >
             <a
               href="/terms-and-conditions"
               className="py-0.5 transition-colors hover:text-[#F5D9A8]"
@@ -294,14 +334,18 @@ const Footer = () => {
 
         {/* Bottom Footer */}
         <div className="flex flex-col items-center justify-between gap-3 pt-5 text-center md:flex-row md:text-left">
-          <p className={`py-1 text-[11.5px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+          <p
+            className={`py-1 text-[11.5px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+          >
             © {new Date().getFullYear()}{" "}
             {isMarathi
               ? "माझे गुरुजी. सर्व हक्क राखीव."
               : "My Guruji. All Rights Reserved."}
           </p>
 
-          <p className={`flex items-center gap-1.5 py-1 text-[11.5px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}>
+          <p
+            className={`flex items-center gap-1.5 py-1 text-[11.5px] leading-[1.8] text-[#D6C3B2] ${marathiFont}`}
+          >
             {isMarathi ? "श्रद्धेने तयार केले" : "Made with"}
             <Heart size={12} className="shrink-0 fill-[#D4B477] text-[#D4B477]" />
             {isMarathi ? "आपल्यासाठी" : "for you"}

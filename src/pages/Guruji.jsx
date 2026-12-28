@@ -12,30 +12,30 @@ const Guruji = () => {
   const { language } = useLanguage();
   const isMarathi = language === "mr";
 
-  const points = [
-    {
-      icon: BookOpen,
-      title: isMarathi ? "वैदिक परंपरा" : "Vedic Traditions",
-      description: isMarathi
-        ? "धार्मिक परंपरा आणि विधींचे महत्त्व जपणे."
-        : "Preserving the values and significance of religious rituals.",
-    },
-    {
-      icon: HandHeart,
-      title: isMarathi ? "योग्य मार्गदर्शन" : "Guided with Care",
-      description: isMarathi
-        ? "प्रत्येक शुभकार्याच्या नियोजनात मार्गदर्शन."
-        : "Guidance to help you plan your sacred occasions.",
-    },
-    {
-      icon: Flower2,
-      title: isMarathi ? "श्रद्धा आणि संस्कार" : "Faith & Values",
-      description: isMarathi
-        ? "आपल्या संस्कृतीशी आणि परंपरांशी जोडून ठेवणे."
-        : "Stay connected with your culture, faith and traditions.",
-    },
-  ];
-
+// points array मध्ये बदल कर:
+const points = [
+  {
+    icon: BookOpen,
+    title: isMarathi ? "गुरुजी ॲपवर नोंदणी" : "Register on Guruji App",
+    description: isMarathi
+      ? "गुरुजी ॲपद्वारे आपली प्रोफाइल तयार करून सबस्क्रिप्शन घ्या."
+      : "Create your profile and subscribe to the Guruji app.",
+  },
+  {
+    icon: HandHeart,
+    title: isMarathi ? "नवीन ग्राहक मिळवा" : "Get New Customers",
+    description: isMarathi
+      ? "ॲपमधून तुमच्या सेवेसाठी भक्त आणि ग्राहक मिळतील."
+      : "Connect with devotees looking for pooja services.",
+  },
+  {
+    icon: Flower2,
+    title: isMarathi ? "सोपे कमिशन व्यवस्थापन" : "Easy Commission Management",
+    description: isMarathi
+      ? "प्रत्येक बुकिंगमधून ॲप मालकाला ठरलेला वाटा मिळेल."
+      : "A transparent commission model for every successful booking.",
+  },
+];
   const marathiFont = isMarathi ? "font-['Mukta']" : "";
 
   return (

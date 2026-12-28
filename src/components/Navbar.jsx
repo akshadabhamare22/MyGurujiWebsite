@@ -16,8 +16,12 @@ const Navbar = () => {
     { name: t.home, href: "#home" },
     { name: t.about, href: "#about" },
     {
+      name: isMarathi ? "कसे काम करते" : "How It Works",
+      href: "#how-it-works",
+    },
+    {
       name: isMarathi ? "गुरुजी ऑन डिमांड" : "Guruji On Demand",
-      href: "#guruji",
+      href: "#guruji-profiles",
     },
     {
       name: isMarathi ? "ॲप झलक" : "App Preview",
