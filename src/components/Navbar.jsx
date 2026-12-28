@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
@@ -16,12 +15,14 @@ const Navbar = () => {
   const navLinks = [
     { name: t.home, href: "#home" },
     { name: t.about, href: "#about" },
-    { name: t.services, href: "#services" },
     {
-      name: isMarathi ? "ॲपची झलक" : "App Preview",
+      name: isMarathi ? "गुरुजी ऑन डिमांड" : "Guruji On Demand",
+      href: "#guruji",
+    },
+    {
+      name: isMarathi ? "ॲप झलक" : "App Preview",
       href: "#app-showcase",
     },
-    { name: t.guruji, href: "#guruji" },
     { name: t.contact, href: "#contact" },
   ];
 
@@ -63,10 +64,7 @@ const Navbar = () => {
       <div className="mx-auto flex h-[88px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
 
         {/* Logo and Brand Name */}
-        <a
-          href="#home"
-          className="flex shrink-0 items-center gap-3"
-        >
+        <a href="#home" className="flex shrink-0 items-center gap-3">
           <img
             src={appIcon}
             alt="My Guruji"
@@ -78,7 +76,11 @@ const Navbar = () => {
               {brandName}
             </h1>
 
-            <p className="!m-0 text-[10px] tracking-wide text-[#8B7566]">
+            <p
+              className={`!m-0 text-[10px] tracking-wide text-[#8B7566] ${
+                isMarathi ? "font-['Mukta']" : ""
+              }`}
+            >
               {t.tagline}
             </p>
           </div>

@@ -1,4 +1,3 @@
-
 import {
   ArrowUpRight,
   Phone,
@@ -17,35 +16,28 @@ const Footer = () => {
   const isMarathi = language === "mr";
 
   const marathiFont = isMarathi ? "font-['Mukta']" : "";
-  const marathiHeading = isMarathi
-    ? "font-['Mukta'] leading-[1.7] py-1"
-    : "";
+  const marathiHeading = isMarathi ? "font-['Mukta'] leading-[1.7] py-1" : "";
 
   const quickLinks = [
     { label: isMarathi ? "मुख्यपृष्ठ" : "Home", href: "#home" },
     { label: isMarathi ? "आमच्याबद्दल" : "About Us", href: "#about" },
-    { label: isMarathi ? "आमच्या सेवा" : "Services", href: "#services" },
-    { label: isMarathi ? "अॅपची झलक" : "App Preview", href: "#app-showcase" },
-    { label: isMarathi ? "गुरुजी" : "Guruji", href: "#guruji" },
+    { label: isMarathi ? "गुरुजी ऑन डिमांड" : "Guruji On Demand", href: "#guruji" },
+    { label: isMarathi ? "ॲप झलक" : "App Preview", href: "#app-showcase" },
     { label: isMarathi ? "संपर्क" : "Contact", href: "#contact" },
   ];
 
   const services = [
     {
-      label: isMarathi ? "सत्यनारायण पूजा" : "Satyanarayan Pooja",
-      href: "#services",
+      label: isMarathi ? "वैदिक परंपरा" : "Vedic Traditions",
+      href: "#guruji",
     },
     {
-      label: isMarathi ? "गणेश पूजा" : "Ganesh Pooja",
-      href: "#services",
+      label: isMarathi ? "योग्य मार्गदर्शन" : "Guided with Care",
+      href: "#guruji",
     },
     {
-      label: isMarathi ? "वास्तुशांती" : "Vastu Shanti",
-      href: "#services",
-    },
-    {
-      label: isMarathi ? "गृहप्रवेश पूजा" : "Griha Pravesh Pooja",
-      href: "#services",
+      label: isMarathi ? "श्रद्धा आणि संस्कार" : "Faith & Values",
+      href: "#guruji",
     },
   ];
 
@@ -90,75 +82,70 @@ const Footer = () => {
 
             <p className={`max-w-xs text-[13px] font-medium leading-[1.9] text-[#D6C3B2] ${marathiFont}`}>
               {isMarathi
-                ? "आपल्या धार्मिक विधी आणि पूजांसाठी योग्य गुरुजी शोधण्याचा एक सोपा आणि विश्वासार्ह मार्ग."
-                : "A simple and convenient way to find the right Guruji for your religious ceremonies and pooja services."}
+                ? "आपल्या धार्मिक विधी आणि शुभ कार्यांसाठी योग्य गुरुजी शोधण्याचा एक सोपा आणि विश्वासार्ह मार्ग."
+                : "A simple and convenient way to find the right Guruji for your religious ceremonies."}
             </p>
 
+            {/* Social Links */}
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2h-3v3.2h3V21h3.9z" />
+                </svg>
+              </a>
 
-{/* Social Links */}
-<div className="mt-5 flex items-center gap-3">
-  {/* Facebook */}
-  <a
-    href="https://facebook.com"
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Facebook"
-    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
-  >
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2h-3v3.2h3V21h3.9z" />
-    </svg>
-  </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
 
-  {/* Instagram */}
-  <a
-    href="https://instagram.com"
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Instagram"
-    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
-  >
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  </a>
-
-  {/* YouTube */}
-  <a
-    href="https://youtube.com"
-    target="_blank"
-    rel="noreferrer"
-    aria-label="YouTube"
-    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
-  >
-    <svg
-      viewBox="0 0 24 24"
-      width="17"
-      height="17"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.8ZM9.7 15.3V8.7l5.8 3.3-5.8 3.3Z" />
-    </svg>
-  </a>
-</div>
-
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4B477]/30 text-[#E8C994] transition-all duration-300 hover:border-[#D4B477] hover:bg-[#D4B477] hover:text-[#3A241A]"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12a31 31 0 0 0-.5-4.8ZM9.7 15.3V8.7l5.8 3.3-5.8 3.3Z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -185,10 +172,10 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Features (formerly Services) */}
           <div>
             <h3 className={`mb-5 py-1 text-[17px] font-bold leading-[1.7] text-[#F5D9A8] ${marathiHeading}`}>
-              {isMarathi ? "आमच्या सेवा" : "Our Services"}
+              {isMarathi ? "आमची वैशिष्ट्ये" : "Our Features"}
             </h3>
 
             <ul className="space-y-3">
