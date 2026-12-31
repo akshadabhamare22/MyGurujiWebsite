@@ -529,6 +529,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../LanguageContext";
+import { DOWNLOAD_LINK } from "../siteConfig";
 import heroBg from "../assets/guruji-hero-bg.png";
 import heroLogo from "../assets/guruji-hero-logo.png";
 
@@ -539,18 +540,18 @@ const Hero = () => {
   const highlights = [
     {
       icon: CalendarDays,
-      title: isMarathi ? "सोपे बुकिंग" : "Easy Booking",
-      desc: isMarathi ? "सहज गुरुजी नोंदणी" : "Simple Process",
+      title: isMarathi ? "थेट तारीख उपलब्धता" : "Live Date Availability",
+      desc: isMarathi ? "तुमचा मुहूर्त स्लॉट निवडा" : "Pick Your Muhurat Slot",
     },
     {
       icon: Flower2,
-      title: isMarathi ? "पारंपरिक गुरुजी" : "Traditional Gurujis",
-      desc: isMarathi ? "विधीनुसार धार्मिक सेवा" : "Authentic Rituals",
+      title: isMarathi ? "शुल्क व अनुभवाची तुलना करा" : "Compare Fees & Experience",
+      desc: isMarathi ? "पारदर्शक दक्षिणा" : "Transparent Dakshina",
     },
     {
       icon: ShieldCheck,
-      title: isMarathi ? "विश्वासार्ह सेवा" : "Trusted Service",
-      desc: isMarathi ? "श्रद्धा आणि विश्वास" : "Faith & Trust",
+      title: isMarathi ? "पडताळणी केलेले स्थानिक गुरुजी" : "Verified Local Gurujis",
+      desc: isMarathi ? "बुकिंगनंतर चॅट व कॉल" : "Chat & Call After Booking",
     },
   ];
 
@@ -586,48 +587,7 @@ const Hero = () => {
               }`}
               style={{ color: "#3A2015" }}
             >
-              {isMarathi ? (
-                <>
-                  <span className="block" style={{ color: "#3A2015" }}>
-                    आपल्या शुभकार्यासाठी
-                  </span>
-                  <span
-                    className="block"
-                    style={{
-                      background: "linear-gradient(to right, #934B1D, #C17A2E)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      color: "#934B1D",
-                      paddingBottom: "6px",
-                    }}
-                  >
-                    योग्य गुरुजी,
-                  </span>
-                  <span className="block" style={{ color: "#3A2015" }}>
-                    आता एका क्लिकवर.
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="block" style={{ color: "#3A2015" }}>
-                    Book Your
-                  </span>
-                  <span
-                    className="block"
-                    style={{
-                      background: "linear-gradient(to right, #934B1D, #C17A2E)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      color: "#934B1D",
-                    }}
-                  >
-                    Guruji with
-                  </span>
-                  <span className="block" style={{ color: "#3A2015" }}>
-                    My Guruji.
-                  </span>
-                </>
-              )}
+              {isMarathi ? "नाशिकमध्ये विश्वासू गुरुजी ऑनलाइन बुक करा." : "Book Trusted Gurujis Online in Nashik."}
             </h1>
 
             {/* Description */}
@@ -637,21 +597,19 @@ const Hero = () => {
               }`}
               style={{ color: "#4F3A2C" }}
             >
-              {isMarathi
-                ? "सत्यनारायण पूजा, वास्तुशांती, गणेश पूजा आणि इतर धार्मिक विधींसाठी अनुभवी गुरुजी सहजपणे बुक करा."
-                : "From Satyanarayan Pooja to Vastu Shanti and other traditional rituals, book experienced Gurujis easily."}
+              {isMarathi ? "पडताळणी केलेल्या स्थानिक गुरुजींची तुलना करा, तारखांची थेट उपलब्धता तपासा, पारदर्शक दक्षिणा पहा आणि सत्यनारायण, गृहप्रवेश, वास्तुशांती व त्र्यंबकेश्वर पूजा काही मिनिटांत बुक करा." : "Compare verified local Gurujis, check live date availability, view transparent Dakshina fees, and book Satyanarayan, Griha Pravesh, Vastu Shanti & Trimbakeshwar poojas in minutes."}
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
-                href="#guruji"
+                href={DOWNLOAD_LINK}
                 className={`group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#A05D22] to-[#B87532] px-3.5 py-1.5 text-[12px] font-bold text-white shadow-[0_3px_10px_rgba(160,93,34,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_14px_rgba(160,93,34,0.32)] ${
                   isMarathi ? "font-['Mukta']" : ""
                 }`}
               >
                 <CalendarDays size={13} />
-                {isMarathi ? "गुरुजी बुक करा" : "Book a Guruji"}
+                {isMarathi ? "ॲप डाउनलोड करून बुक करा" : "Download App & Book"}
                 <ArrowRight
                   size={12}
                   className="transition-transform duration-300 group-hover:translate-x-0.5"
@@ -659,19 +617,19 @@ const Hero = () => {
               </a>
 
               <a
-                href="#guruji"
+                href="#how-it-works"
                 className={`inline-flex items-center gap-1.5 rounded-full border border-[#C49A60] bg-[#FFFCF7] px-3.5 py-1.5 text-[12px] font-bold shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A05D22] hover:bg-white hover:shadow-md ${
                   isMarathi ? "font-['Mukta']" : ""
                 }`}
                 style={{ color: "#4A2E1E" }}
               >
-                {isMarathi ? "गुरुजी पहा" : "Explore Gurujis"}
+                {isMarathi ? "कसे काम करते" : "How It Works"}
                 <ArrowRight size={12} />
               </a>
             </div>
 
             {/* Feature Highlights */}
-            <div className="mt-4 w-full grid grid-cols-3 gap-2 border-t border-[#DCC8AE] pt-3.5">
+            <div className="relative z-20 mt-4 mb-4 w-full grid grid-cols-3 gap-2 border-t border-[#DCC8AE] pt-3.5">
               {highlights.map((item, index) => {
                 const Icon = item.icon;
                 return (
@@ -733,21 +691,17 @@ const Hero = () => {
                   />
 
                   <h2 className="!m-0 !mt-2 font-['Mukta'] !text-2xl !font-extrabold !leading-snug !text-[#4A2E1E] sm:!text-[28px]">
-                    {isMarathi ? "शुभ गुरुजी" : "Sacred Guruji"}
+                    {isMarathi ? "नाशिकचे पडताळणी केलेले गुरुजी" : "Verified Nashik Gurujis"}
                   </h2>
 
                   <p className="!m-0 !mt-1 font-['Mukta'] text-[11px] font-bold tracking-[2px] text-[#8B4A24] sm:text-xs">
-                    {isMarathi
-                      ? "श्रद्धा • भक्ती • परंपरा"
-                      : "FAITH • DEVOTION • TRADITION"}
+                    {isMarathi ? "अनुभव • शुल्क • अभिप्राय" : "EXPERIENCE • FEES • REVIEWS"}
                   </p>
 
-                  <div className="mt-3 flex items-center gap-2 rounded-full border border-[#D4B477]/60 bg-[#FFFCF7]/80 px-4 py-1.5">
-                    <Flower2 size={14} className="text-[#A05D22]" />
-                    <span className="text-[11px] font-semibold text-[#553729]">
-                      {isMarathi
-                        ? "परंपरेचा सुंदर संगम"
-                        : "Celebrate Every Tradition"}
+                  <div className="mt-3 flex cursor-default select-none items-center gap-1.5 rounded-md bg-[#F3E0C8] px-3 py-1">
+                    <ShieldCheck size={14} className="text-[#2F6B3A]" />
+                    <span className="text-[11px] font-bold text-[#553729]">
+                      {isMarathi ? "१००% पडताळणी केलेल्या प्रोफाइल" : "100% Verified Profiles"}
                     </span>
                   </div>
                 </div>

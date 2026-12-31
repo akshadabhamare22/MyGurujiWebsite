@@ -1,3 +1,4 @@
+import { WHATSAPP_NUMBER, PHONE_DISPLAY } from "../siteConfig";
 import { useState } from "react";
 import { useLanguage } from "../LanguageContext";
 import {
@@ -13,6 +14,7 @@ export default function Contact() {
   const isMarathi = useLanguage().language === "mr";
   const tr = (en, mr) => (isMarathi ? mr : en);
   const [form, setForm] = useState({
+    userType: "Family / Devotee",
     name: "",
     mobile: "",
     email: "",
@@ -26,9 +28,13 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const text = `Name: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email}\nMessage: ${form.message}`;
+    const text = `Name: ${form.name}\nMobile: ${form.mobile}\nUser Type: ${form.userType}\nEmail: ${form.email}\nMessage: ${form.message}`;
+
+    // Falls back to email until the WhatsApp number is filled in siteConfig.js
     window.open(
-      `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(text)}`,
+      WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+        : `mailto:myguruji.nashik@gmail.com?subject=Website enquiry&body=${encodeURIComponent(text)}`,
       "_blank"
     );
   };
@@ -66,17 +72,19 @@ export default function Contact() {
 
             <ul className="mt-8 space-y-5">
               {/* Phone */}
-              <li className="flex items-start gap-3 text-left">
+              {PHONE_DISPLAY && (
+<li className="flex items-start gap-3 text-left">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[#F5D9A8]">
                   <Phone size={15} />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
                   <p className="text-[11px] text-white/70">{tr("Phone Number", "फोन नंबर")}</p>
                   <p className="break-all text-sm font-semibold text-white">
-                    +91 XXXXX XXXXX
+                    {PHONE_DISPLAY}
                   </p>
                 </div>
               </li>
+)}
 
               {/* Email */}
               <li className="flex items-start gap-3 text-left">
@@ -137,7 +145,23 @@ export default function Contact() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5 text-left">
-              {/* Name */}
+              <fieldset className="text-left">
+              <legend className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
+                {tr("I am a:", "मी आहे:")}
+              </legend>
+              <div className="flex flex-wrap gap-5">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-[#3A241A]">
+                  <input type="radio" name="userType" value="Family / Devotee" checked={form.userType === "Family / Devotee"} onChange={handleChange} className="accent-[#A05D22]" />
+                  {tr("Family / Devotee", "कुटुंब / भक्त")}
+                </label>
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-[#3A241A]">
+                  <input type="radio" name="userType" value="Guruji / Purohit" checked={form.userType === "Guruji / Purohit"} onChange={handleChange} className="accent-[#A05D22]" />
+                  {tr("Guruji / Purohit", "गुरुजी / पुरोहित")}
+                </label>
+              </div>
+            </fieldset>
+
+            {/* Name */}
               <div className="text-left">
                 <label className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
                   {tr("Your Name *", "तुमचे नाव *")}

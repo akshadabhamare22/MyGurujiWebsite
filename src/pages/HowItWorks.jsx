@@ -210,6 +210,7 @@
 
 
 import { CalendarDays, UserCheck, Flower2, ArrowRight, CheckCircle2, Smartphone, CreditCard, Users } from "lucide-react";
+import { DOWNLOAD_LINK } from "../siteConfig";
 import { useLanguage } from "../LanguageContext";
 
 const HowItWorks = () => {
@@ -220,61 +221,37 @@ const HowItWorks = () => {
     {
       icon: UserCheck,
       step: "01",
-      title: isMarathi ? "गुरुजी नोंदणी करा" : "Guruji Registers",
+      title: isMarathi ? "पूजा व तारीख निवडा" : "Choose Pooja & Date",
       desc: isMarathi
-        ? "गुरुजी ॲपवर आपली प्रोफाइल तयार करतात आणि सबस्क्रिप्शन घेतात."
-        : "Gurujis create their profile on the app and take a subscription plan.",
+        ? "तुमचा नाशिकमधील परिसर, पूजेचा प्रकार, तारीख आणि वेळ (सकाळ, दुपार किंवा संध्याकाळ) निवडा."
+        : "Select your Nashik area, pooja type, preferred date, and time slot (Morning, Afternoon, or Evening).",
       points: isMarathi
-        ? ["प्रोफाइल तयार करा", "सबस्क्रिप्शन घ्या"]
-        : ["Create profile", "Take subscription"],
+        ? ["सर्व प्रमुख पूजा व विधी", "गुरुजींची थेट उपलब्धता"]
+        : ["All major poojas & vidhis", "Live Guruji availability"],
     },
     {
       icon: CalendarDays,
       step: "02",
-      title: isMarathi ? "भक्त पूजा बुक करतो" : "Devotee Books Pooja",
+      title: isMarathi ? "तुलना करा व बुकिंग निश्चित करा" : "Compare & Confirm Booking",
       desc: isMarathi
-        ? "युजर आपल्या गरजेनुसार पूजा आणि तारीख निवडून गुरुजी बुक करतो."
-        : "Users select the pooja, date, and book a verified Guruji.",
+        ? "अनुभव, अभिप्राय आणि दक्षिणा (साहित्यासह किंवा साहित्याशिवाय) यांवर ३ पर्यंत पडताळणी केलेल्या गुरुजींची तुलना करा आणि छोट्या आगाऊ टोकनने स्लॉट निश्चित करा."
+        : "Compare up to 3 verified Gurujis on experience, reviews, and fees (with or without Samagri), then lock your slot with a small advance token.",
       points: isMarathi
-        ? ["पूजा आणि तारीख", "गुरुजी निवड"]
-        : ["Pooja & date", "Choose Guruji"],
+        ? ["शेजारी-शेजारी तुलना", "UPI द्वारे छोटे टोकन"]
+        : ["Side-by-side comparison", "Small token via UPI"],
     },
     {
       icon: Flower2,
       step: "03",
-      title: isMarathi ? "पूजा पार पडते आणि कमिशन मिळते" : "Pooja Completed & Commission Earned",
+      title: isMarathi ? "चॅट, कॉल आणि पूजा" : "Chat, Call & Perform Pooja",
       desc: isMarathi
-        ? "गुरुजी पूजा पार पाडतात आणि ॲप मालकाला ठरलेला कमिशन मिळतो."
-        : "Guruji performs the pooja and the platform earns a fixed commission.",
+        ? "बुकिंग निश्चित झाल्यावर साहित्य यादीसाठी गुरुजींशी चॅट करा, ॲपमधून खाजगीरित्या कॉल करा आणि उरलेली दक्षिणा पूजेनंतर द्या."
+        : "Once confirmed, chat with your Guruji for the Samagri list, call privately via the app, and pay the remaining Dakshina after the pooja.",
       points: isMarathi
-        ? ["पूजा पूर्ण", "कमिशन मिळणे"]
-        : ["Pooja completed", "Commission earned"],
+        ? ["बुकिंगनंतर चॅट व मास्क्ड कॉल", "सुरक्षेसाठी ४-अंकी स्टार्ट OTP"]
+        : ["Post-booking chat & masked call", "4-digit Start OTP for safety"],
     },
   ];
-
-//   const roles = [
-//     {
-//       icon: Smartphone,
-//       title: isMarathi ? "युजर ॲप" : "User App",
-//       desc: isMarathi
-//         ? "भक्तांसाठी सोपे बुकिंग आणि गुरुजी शोधण्यासाठी."
-//         : "Easy booking and Guruji discovery for devotees.",
-//     },
-//     {
-//       icon: Users,
-//       title: isMarathi ? "गुरुजी ॲप" : "Guruji App",
-//       desc: isMarathi
-//         ? "गुरुजींसाठी प्रोफाइल, सबस्क्रिप्शन आणि नवीन ग्राहक."
-//         : "Profile, subscriptions, and new customers for Gurujis.",
-//     },
-//     {
-//       icon: CreditCard,
-//       title: isMarathi ? "कमिशन मॉडेल" : "Commission Model",
-//       desc: isMarathi
-//         ? "प्रत्येक बुकिंगमधून ॲप मालकाला ठरलेला वाटा."
-//         : "A fixed share for the app owner from every booking.",
-//     },
-//   ];
 
   return (
     <section id="how-it-works" className="relative overflow-hidden bg-[#FFF9EF] px-5 py-16 lg:px-10 lg:py-20">
@@ -302,21 +279,7 @@ const HowItWorks = () => {
             }`}
             style={{ color: "#3A2015" }}
           >
-            {isMarathi ? (
-              <>
-                <span className="block">गुरुजी आणि भक्त यांचा</span>
-                <span className="block" style={{ color: "#A05D22" }}>
-                  विश्वासार्ह सेतू.
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="block">A Trusted Bridge Between</span>
-                <span className="block" style={{ color: "#A05D22" }}>
-                  Gurujis and Devotees.
-                </span>
-              </>
-            )}
+            {isMarathi ? "३ सोप्या टप्प्यांत पडताळणी केलेले गुरुजी बुक करा." : "Book a Verified Guruji in 3 Simple Steps."}
           </h2>
 
           <p
@@ -325,9 +288,7 @@ const HowItWorks = () => {
             }`}
             style={{ color: "#3A2015" }}
           >
-            {isMarathi
-              ? "आम्ही गुरुजींना त्यांच्या सेवेसाठी ग्राहक आणि भक्तांना योग्य गुरुजी मिळवून देतो."
-              : "We connect Gurujis with devotees and help them grow their pooja services through our mobile app."}
+            {isMarathi ? "नाशिकमधील कुटुंबे आणि यात्रेकरूंसाठी सोपे, पारदर्शक ऑनलाइन पूजा बुकिंग." : "Simple, transparent online pooja booking for Nashik families and pilgrims."}
           </p>
         </div>
 
@@ -400,12 +361,12 @@ const HowItWorks = () => {
 
         <div className="mt-10 flex justify-center">
           <a
-            href="#services"
+            href={DOWNLOAD_LINK}
             className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A05D22] to-[#B87532] px-6 py-3 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(160,93,34,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(160,93,34,0.35)] ${
               isMarathi ? "font-['Mukta']" : ""
             }`}
           >
-            {isMarathi ? "गुरुजी शोधा" : "Find a Guruji"}
+            {isMarathi ? "ॲप डाउनलोड करा" : "Download the App"}
             <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
         </div>

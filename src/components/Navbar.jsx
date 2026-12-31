@@ -357,6 +357,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
+import { DOWNLOAD_LINK } from "../siteConfig";
 import appIcon from "../assets/guruji-navbar-logo.png";
 
 const Navbar = () => {
@@ -437,11 +438,11 @@ const Navbar = () => {
             </h1>
 
             <p
-              className={`!m-0 text-[10px] tracking-wide text-[#8B7566] ${
-                isMarathi ? "font-['Mukta']" : ""
-              }`}
-            >
-              {t.tagline}
+                className={`!m-0 text-[12px] font-bold leading-snug !text-[#4A2E1E] sm:text-[13px] ${
+                  isMarathi ? "font-['Mukta']" : ""
+                }`}
+              >
+                {t.tagline}
             </p>
           </div>
         </a>
@@ -466,7 +467,7 @@ const Navbar = () => {
           <LanguageToggle />
 
           <a
-            href="#download-app"
+            href={DOWNLOAD_LINK}
             className={`rounded-full bg-[#A05D22] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-[#6B4633] ${
               isMarathi ? "font-['Mukta']" : ""
             }`}
@@ -508,7 +509,7 @@ const Navbar = () => {
             ))}
 
             <a
-              href="#download-app"
+              href={DOWNLOAD_LINK}
               onClick={() => setMenuOpen(false)}
               className={`mt-4 rounded-full bg-[#A05D22] px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#6B4633] ${
                 isMarathi ? "font-['Mukta']" : ""

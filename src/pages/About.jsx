@@ -235,24 +235,24 @@ const About = () => {
   const features = [
     {
       icon: <Flower2 size={18} strokeWidth={2.2} />,
-      title: isMarathi ? "पारंपरिक विधी" : "Traditional Rituals",
+      title: isMarathi ? "बुकिंगपूर्वी तुलना करा" : "Compare Before You Book",
       description: isMarathi
-        ? "आपल्या धार्मिक परंपरा आणि विधींचा आदर."
-        : "Respecting our religious traditions and rituals.",
+        ? "अनुभव, वेदपाठशाळेची पार्श्वभूमी, रेटिंग आणि अचूक दक्षिणा तपासा."
+        : "Check years of experience, Vedic Pathshala background, ratings, and exact Dakshina fees.",
     },
     {
       icon: <HandHeart size={18} strokeWidth={2.2} />,
-      title: isMarathi ? "भक्तीभावाने सेवा" : "Service with Devotion",
+      title: isMarathi ? "थेट आणि खाजगी संवाद" : "Direct & Private Communication",
       description: isMarathi
-        ? "प्रत्येक पूजेसाठी श्रद्धा आणि समर्पण."
-        : "Faith and dedication in every pooja.",
+        ? "बुकिंग निश्चित होताच ॲपमधील चॅट, साहित्य यादी आणि मास्क्ड कॉलिंग सुरू होते."
+        : "Unlock in-app chat, Samagri checklist, and masked calling right after booking confirmation.",
     },
     {
       icon: <Heart size={18} strokeWidth={2.2} />,
-      title: isMarathi ? "सोपे बुकिंग" : "Easy Booking",
+      title: isMarathi ? "छोटे टोकन, निश्चिंत मन" : "Small Token, Peace of Mind",
       description: isMarathi
-        ? "गुरुजी बुक करण्याची सोपी आणि सोयीस्कर प्रक्रिया."
-        : "A simple and convenient way to book Gurujis.",
+        ? "छोट्या आगाऊ टोकनने मुहूर्त निश्चित करा आणि उरलेली रक्कम पूजेनंतर थेट द्या."
+        : "Confirm your Muhurat with a small advance token and pay the balance directly after the pooja.",
     },
   ];
 
@@ -334,23 +334,7 @@ const About = () => {
               }`}
               style={{ color: "#3A2015" }}
             >
-              {isMarathi ? (
-                <>
-                  भक्ती, श्रद्धा आणि
-                  <span className="block sm:inline" style={{ color: "#A05D22" }}>
-                    {" "}
-                    परंपरेची जोड.
-                  </span>
-                </>
-              ) : (
-                <>
-                  Bringing You Closer to
-                  <span className="block sm:inline" style={{ color: "#A05D22" }}>
-                    {" "}
-                    Tradition.
-                  </span>
-                </>
-              )}
+              {isMarathi ? "प्रत्येक धार्मिक विधी सोपा, पारदर्शक आणि विश्वासार्ह." : "Making Every Sacred Ritual Simple, Transparent & Trusted."}
             </h2>
 
             {/* Paragraphs */}
@@ -360,9 +344,7 @@ const About = () => {
               }`}
               style={{ color: "#5E4838" }}
             >
-              {isMarathi
-                ? "माझे गुरुजी हे धार्मिक विधी आणि शुभ कार्यांसाठी अनुभवी गुरुजी शोधण्यासाठी तयार केलेले एक सोयीस्कर व्यासपीठ आहे. आपल्या घरातील प्रत्येक शुभ प्रसंगी योग्य गुरुजी सेवा सहज उपलब्ध करून देणे हा आमचा उद्देश आहे."
-                : "My Guruji is a convenient platform designed to help you find and book experienced Gurujis for your religious ceremonies. Our aim is to make traditional Guruji services more accessible for every auspicious occasion in your home."}
+              {isMarathi ? "माझे गुरुजी हे नाशिकचे गुरुजी व पूजा ऑनलाइन बुकिंगसाठीचे खास व्यासपीठ आहे. गंगापूर रोड, कॉलेज रोड, इंदिरा नगर किंवा पंचवटी येथील घरगुती विधीसाठी स्थानिक गुरुजी हवे असोत, किंवा त्र्यंबकेश्वर विधींसाठी अनुभवी पुरोहित — आम्ही काही टॅपमध्ये तुमच्या कुटुंबाला पडताळणी केलेल्या गुरुजींशी जोडतो." : "My Guruji is Nashik's dedicated online Guruji and pooja booking platform. Whether you need a local priest for a home ritual in Gangapur Road, College Road, Indira Nagar, or Panchavati—or an experienced purohit for Trimbakeshwar vidhis—we connect your family with verified Gurujis in just a few taps."}
             </p>
 
             <p
@@ -371,9 +353,7 @@ const About = () => {
               }`}
               style={{ color: "#5E4838" }}
             >
-              {isMarathi
-                ? "धार्मिक परंपरांचे महत्त्व जपत, गुरुजी बुक करण्याची प्रक्रिया अधिक सोपी आणि सुलभ करण्याचा आमचा प्रयत्न आहे."
-                : "We believe in preserving the importance of religious traditions while making the process of booking Guruji services simple and convenient."}
+              {isMarathi ? "कोणताही एक पुरोहित नेमून देणाऱ्या मध्यस्थ सेवांप्रमाणे नाही, माझे गुरुजीमध्ये निवड तुमच्या हातात आहे. प्रोफाइल पहा, कॅलेंडरची थेट उपलब्धता तपासा, साहित्यासह किंवा साहित्याशिवाय दक्षिणेची तुलना करा आणि तुमच्या कुटुंबासाठी योग्य गुरुजी निवडा." : "Unlike middleman services that assign a random priest, My Guruji puts the choice in your hands. Browse profiles, check real-time calendar availability, compare Dakshina fees with or without Samagri, and choose the right Guruji for your family."}
             </p>
 
             {/* Features */}
@@ -411,12 +391,12 @@ const About = () => {
 
             {/* Button */}
             <a
-              href="#guruji"
+              href="#services"
               className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A05D22] to-[#B87532] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(160,93,34,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(160,93,34,0.35)] ${
                 isMarathi ? "font-['Mukta']" : ""
               }`}
             >
-              {isMarathi ? "गुरुजी पहा" : "Explore Gurujis"}
+              {isMarathi ? "सर्व पूजा पहा" : "See All Poojas"}
               <ArrowRight
                 size={15}
                 className="transition-transform duration-300 group-hover:translate-x-0.5"

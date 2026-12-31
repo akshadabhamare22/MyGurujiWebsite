@@ -9,30 +9,8 @@ import {
 import { useLanguage } from "../LanguageContext";
 
 // Images Import
-import splashEn from "../assets/images/splash1-en.jpeg";
-import splashMr from "../assets/images/splash1-mr.jpeg";
-
-import welcomeEn from "../assets/images/splash-en.jpeg";
-import welcomeMr from "../assets/images/splash-mr.jpeg";
-
-import langEn from "../assets/images/lang-en.jpeg";
-import langMr from "../assets/images/lang-mr.jpeg";
-
-import loginEn from "../assets/images/login-en.jpeg";
-import loginMr from "../assets/images/login-mr.jpeg";
-
-import otpEn from "../assets/images/verifyotp-en.jpeg";
-import otpMr from "../assets/images/verifyotp-mr.jpeg";
-
 import homeEn from "../assets/images/home-en.jpeg";
 import homeMr from "../assets/images/home-mr.jpeg";
-
-import roleEn from "../assets/images/roleselection-en.jpeg";
-import roleMr from "../assets/images/roleselection-mr.jpeg";
-
-import profileEn from "../assets/images/profile-en.jpeg";
-import profileMr from "../assets/images/profile-mr.jpeg";
-
 import bookingEn from "../assets/images/bookings-en.jpeg";
 import bookingMr from "../assets/images/bookings-mr.jpeg";
 
@@ -46,79 +24,39 @@ const AppShowcase = () => {
   const screens = [
     {
       number: "01",
-      title: isMarathi ? "स्प्लॅश स्क्रीन" : "Splash Screen",
+      title: isMarathi ? "पूजा व तारीख शोधा" : "Find Pooja & Date",
       description: isMarathi
-        ? "My Guruji अॅपची सुंदर सुरुवात."
-        : "A beautiful introduction to My Guruji.",
-      image: getImage(splashEn, splashMr),
+        ? "परिसर, तारीख आणि वेळ निवडा."
+        : "Choose your locality, date and slot.",
+      image: null,
     },
     {
       number: "02",
-      title: isMarathi ? "वेलकम स्क्रीन" : "Welcome Screen",
+      title: isMarathi ? "गुरुजींची तुलना करा" : "Compare Gurujis",
       description: isMarathi
-        ? "तुमच्या भक्तिमय प्रवासाची सुरुवात."
-        : "Welcome to your devotional journey.",
-      image: getImage(welcomeEn, welcomeMr),
-    },
-    {
-      number: "03",
-      title: isMarathi ? "भाषा निवड" : "Language Selection",
-      description: isMarathi
-        ? "आपल्या आवडीची भाषा निवडा."
-        : "Choose your preferred language.",
-      image: getImage(langEn, langMr),
-    },
-    {
-      number: "04",
-      title: isMarathi ? "लॉगिन" : "Login",
-      description: isMarathi
-        ? "सहज आणि सुरक्षित प्रवेश."
-        : "Simple and convenient app access.",
-      image: getImage(loginEn, loginMr),
-    },
-    {
-      number: "05",
-      title: isMarathi ? "OTP पडताळणी" : "OTP Verification",
-      description: isMarathi
-        ? "OTP द्वारे मोबाईल क्रमांकाची पडताळणी."
-        : "Verify your mobile number using OTP.",
-      image: getImage(otpEn, otpMr),
-    },
-    {
-      number: "06",
-      title: isMarathi ? "होम स्क्रीन" : "Home Screen",
-      description: isMarathi
-        ? "अॅपवरील प्रमुख सेवा आणि माहिती."
-        : "Explore services and important information.",
+        ? "शुल्क, अनुभव आणि रेटिंग."
+        : "Fees, experience and ratings.",
       image: getImage(homeEn, homeMr),
     },
     {
-      number: "07",
-      title: isMarathi ? "रोल सिलेक्शन" : "Role Selection",
+      number: "03",
+      title: isMarathi ? "माझी बुकिंग व OTP" : "My Bookings & OTP",
       description: isMarathi
-        ? "युजर किंवा गुरुजी म्हणून पुढे जा."
-        : "Continue as a user or Guruji.",
-      image: getImage(roleEn, roleMr),
-    },
-    {
-      number: "08",
-      title: isMarathi ? "प्रोफाइल" : "Profile",
-      description: isMarathi
-        ? "आपली वैयक्तिक माहिती पहा."
-        : "View your personal profile.",
-      image: getImage(profileEn, profileMr),
-    },
-    {
-      number: "09",
-      title: isMarathi ? "बुकिंग" : "Bookings",
-      description: isMarathi
-        ? "आपल्या पूजा बुकिंगची माहिती पहा."
-        : "View your pooja booking details.",
+        ? "आगामी विधी, चॅट आणि कॉल."
+        : "Upcoming rituals with chat and call.",
       image: getImage(bookingEn, bookingMr),
+    },
+    {
+      number: "04",
+      title: isMarathi ? "गुरुजी कॅलेंडर" : "Guruji Calendar",
+      description: isMarathi
+        ? "तारखा ब्लॉक करा आणि शुल्क बदला."
+        : "Block dates and update fees.",
+      image: null,
     },
   ];
 
-  const [activeIndex, setActiveIndex] = useState(5);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState({});
   const touchStart = useRef(0);
 
@@ -206,17 +144,7 @@ const AppShowcase = () => {
             }`}
             style={{ color: "#3A2015" }}
           >
-            {isMarathi ? (
-              <>
-                तुमच्या भक्तीचा साथीदार,{" "}
-                <span style={{ color: "#A05D22" }}>आता मोबाईलवर.</span>
-              </>
-            ) : (
-              <>
-                Your Pooja Companion,{" "}
-                <span style={{ color: "#A05D22" }}>On Your Phone.</span>
-              </>
-            )}
+            {isMarathi ? "तुमचा विश्वासू पूजा साथीदार, थेट तुमच्या फोनवर." : "Your Trusted Pooja Companion, Right on Your Phone."}
           </h2>
 
           <p
@@ -225,9 +153,7 @@ const AppShowcase = () => {
             }`}
             style={{ color: "#3A2015" }}
           >
-            {isMarathi
-              ? "माझे गुरुजी मोबाईल अॅपद्वारे पूजा सेवा पहा आणि आपल्या धार्मिक विधींचे बुकिंग सहज करा."
-              : "Discover pooja services and manage your religious ceremony bookings conveniently with the My Guruji mobile app."}
+            {isMarathi ? "इंग्रजी आणि मराठीत उपलब्ध. पडताळणी केलेल्या गुरुजींची तुलना करा, मुहूर्ताची थेट उपलब्धता तपासा, बुकिंग सांभाळा आणि सहज संपर्कात राहा." : "Available in English and Marathi. Compare verified Gurujis, check live Muhurat availability, manage bookings, and stay connected effortlessly."}
           </p>
         </div>
 
@@ -274,7 +200,7 @@ const AppShowcase = () => {
                     }`}
                   >
                     <div className="relative h-[355px] overflow-hidden rounded-[19px] bg-[#FFF9EF]">
-                      {!imageErrors[screen.number] ? (
+                      {screen.image && !imageErrors[screen.number] ? (
                         <img
                           src={screen.image}
                           alt={screen.title}
@@ -295,8 +221,8 @@ const AppShowcase = () => {
                           </p>
                           <p className="text-xs text-[#5E4838]">
                             {isMarathi
-                              ? "अॅप स्क्रीनशॉट येथे जोडा"
-                              : "Add your app screenshot here"}
+                              ? "स्क्रीनशॉट लवकरच"
+                              : "Screenshot coming soon"}
                           </p>
                         </div>
                       )}

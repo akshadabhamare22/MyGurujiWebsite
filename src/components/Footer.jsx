@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "../LanguageContext";
+import { WHATSAPP_NUMBER, PHONE_DISPLAY } from "../siteConfig";
 import appLogo from "../assets/guruji-navbar-logo.png";
 
 const Footer = () => {
@@ -48,7 +49,7 @@ const Footer = () => {
     },
     {
       icon: CreditCard,
-      label: isMarathi ? "कमिशन मॉडेल" : "Commission Model",
+      label: isMarathi ? "कसे काम करते" : "How It Works",
       href: "#how-it-works",
     },
   ];
@@ -132,8 +133,8 @@ const Footer = () => {
               className={`max-w-sm text-xs font-medium leading-relaxed text-[#D6C3B2] ${marathiFont}`}
             >
               {isMarathi
-                ? "गुरुजी आणि भक्तांना एकाच व्यासपीठावर आणणारे My Guruji ॲप."
-                : "My Guruji connects Gurujis with devotees. Subscription plans and easy pooja booking."}
+                ? "माझे गुरुजी नाशिकमधील कुटुंबांना ऑनलाइन पूजा बुकिंग, पारदर्शक शुल्क तुलना आणि थेट तारीख उपलब्धतेसाठी पडताळणी केलेल्या गुरुजींशी जोडते."
+                : "My Guruji connects Nashik families with verified Gurujis for online pooja booking, transparent fee comparison, and live date availability."}
             </p>
 
             {/* Social Links */}
@@ -215,7 +216,8 @@ const Footer = () => {
 
             <ul className="space-y-4">
               {/* Phone */}
-              <li className="flex items-start gap-3 text-left">
+              {PHONE_DISPLAY && (
+<li className="flex items-start gap-3 text-left">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
                   <Phone size={14} />
                 </div>
@@ -224,13 +226,14 @@ const Footer = () => {
                     {isMarathi ? "फोन" : "Phone"}
                   </p>
                   <a
-                    href="tel:+91XXXXXXXXXX"
+                    href={`tel:+${WHATSAPP_NUMBER}`}
                     className="block break-all text-xs font-semibold text-[#F1DFCB] hover:text-[#F5D9A8]"
                   >
-                    +91 XXXXX XXXXX
+                    {PHONE_DISPLAY}
                   </a>
                 </div>
               </li>
+)}
 
               {/* Email */}
               <li className="flex items-start gap-3 text-left">

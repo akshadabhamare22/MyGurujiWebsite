@@ -6,6 +6,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import { GURUJI_REGISTER_LINK } from "../siteConfig";
 import { useLanguage } from "../LanguageContext";
 
 const Guruji = () => {
@@ -16,24 +17,24 @@ const Guruji = () => {
 const points = [
   {
     icon: BookOpen,
-    title: isMarathi ? "गुरुजी ॲपवर नोंदणी" : "Register on Guruji App",
+    title: isMarathi ? "मोफत लाँच नोंदणी" : "Free Launch Registration",
     description: isMarathi
-      ? "गुरुजी ॲपद्वारे आपली प्रोफाइल तयार करून सबस्क्रिप्शन घ्या."
-      : "Create your profile and subscribe to the Guruji app.",
+      ? "आमच्या नाशिक लाँच काळात ₹० पासून सुरुवात करा; पुढे अल्प मासिक सबस्क्रिप्शन."
+      : "Start at ₹0 during our Nashik launch phase; minimal monthly subscription later.",
   },
   {
     icon: HandHeart,
-    title: isMarathi ? "नवीन ग्राहक मिळवा" : "Get New Customers",
+    title: isMarathi ? "दक्षिणेवर शून्य कमिशन" : "Zero Commission on Dakshina",
     description: isMarathi
-      ? "ॲपमधून तुमच्या सेवेसाठी भक्त आणि ग्राहक मिळतील."
-      : "Connect with devotees looking for pooja services.",
+      ? "तुमची दक्षिणा तुम्हीच ठरवा (साहित्यासह किंवा साहित्याशिवाय) आणि कधीही बदला."
+      : "You set your own fees (with or without Samagri) and update them anytime.",
   },
   {
     icon: Flower2,
-    title: isMarathi ? "सोपे कमिशन व्यवस्थापन" : "Easy Commission Management",
+    title: isMarathi ? "कॅलेंडरवर पूर्ण नियंत्रण" : "Full Calendar Control",
     description: isMarathi
-      ? "प्रत्येक बुकिंगमधून ॲप मालकाला ठरलेला वाटा मिळेल."
-      : "A transparent commission model for every successful booking.",
+      ? "ऑफलाइन बुकिंगच्या तारखा एका टॅपमध्ये ब्लॉक करा आणि निश्चित बुकिंगची सूचना WhatsApp वर मिळवा."
+      : "Block offline booking dates in one tap and get confirmed booking alerts on WhatsApp.",
   },
 ];
   const marathiFont = isMarathi ? "font-['Mukta']" : "";
@@ -118,7 +119,7 @@ const points = [
             className={`mb-3 inline-flex items-center justify-center gap-2 py-1 text-[13px] font-bold leading-[1.8] tracking-wide text-[#A05D22] lg:justify-start ${marathiFont}`}
           >
             <span className="h-px w-7 bg-[#D4B477]" />
-            {isMarathi ? "आमचे गुरुजी" : "MEET OUR GURUJI"}
+            {isMarathi ? "गुरुजी व पुरोहितांसाठी" : "FOR GURUJIS & PUROHITS"}
           </div>
 
           {/* Main Heading */}
@@ -130,21 +131,7 @@ const points = [
             }`}
             style={{ color: "#3A2015" }}
           >
-            {isMarathi ? (
-              <>
-                <span className="block">प्रत्येक शुभकार्याला</span>
-                <span className="block" style={{ color: "#A05D22" }}>
-                  परंपरेची जोड.
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="block">Every Sacred Moment</span>
-                <span className="block" style={{ color: "#A05D22" }}>
-                  Deserves the Right Guidance.
-                </span>
-              </>
-            )}
+            {isMarathi ? "नाशिकभर तुमची पूजा बुकिंग वाढवा." : "Grow Your Pooja Bookings Across Nashik."}
           </h2>
 
           {/* First Paragraph */}
@@ -152,9 +139,7 @@ const points = [
             className={`mx-auto mb-3 max-w-[560px] text-[14px] font-medium leading-[1.9] sm:text-[15px] lg:mx-0 ${marathiFont}`}
             style={{ color: "#5E4838" }}
           >
-            {isMarathi
-              ? "भारतीय संस्कृतीमध्ये गुरुजींचे स्थान अत्यंत महत्त्वाचे आहे. पूजा, धार्मिक विधी आणि शुभकार्य योग्य पद्धतीने पार पाडण्यासाठी गुरुजींचे मार्गदर्शन मोलाचे ठरते."
-              : "Guruji hold a special place in Indian traditions. Their guidance plays an important role in performing poojas, religious rituals and auspicious ceremonies with devotion and care."}
+            {isMarathi ? "पारंपरिक वैदिक ज्ञानाचा आदर करणाऱ्या आणि स्थानिक कुटुंबे व यात्रेकरूंकडून खरी, थेट बुकिंग आणणाऱ्या नाशिकच्या विश्वासार्ह व्यासपीठात सामील व्हा." : "Join Nashik's trusted platform built to respect traditional Vedic knowledge while bringing you genuine, direct bookings from local families and visiting pilgrims."}
           </p>
 
           {/* Second Paragraph */}
@@ -162,9 +147,7 @@ const points = [
             className={`mx-auto mb-6 max-w-[560px] text-[14px] font-medium leading-[1.9] sm:text-[15px] lg:mx-0 ${marathiFont}`}
             style={{ color: "#5E4838" }}
           >
-            {isMarathi
-              ? "My Guruji च्या माध्यमातून तुमच्या धार्मिक सेवांचे नियोजन अधिक सोपे आणि सोयीस्कर करण्याचा आमचा प्रयत्न आहे."
-              : "Through My Guruji, we aim to make discovering religious services and planning your ceremonies easier and more convenient."}
+            {isMarathi ? "तुमची पडताळणी केलेली प्रोफाइल तयार करा, दक्षिणा स्वतः ठरवा, व्यस्त असताना तारखा ब्लॉक करा आणि कष्टाने मिळवलेली १००% दक्षिणा स्वतःकडे ठेवा." : "Create your verified profile, set your own Dakshina fees, block dates whenever you are busy, and keep 100% of your hard-earned Dakshina."}
           </p>
 
           {/* Feature List */}
@@ -203,10 +186,10 @@ const points = [
 
           {/* CTA */}
           <a
-            href="#contact"
+            href={GURUJI_REGISTER_LINK}
             className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A05D22] to-[#B87532] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(160,93,34,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(160,93,34,0.35)] ${marathiFont}`}
           >
-            {isMarathi ? "आमच्याशी संपर्क साधा" : "Connect With Us"}
+            {isMarathi ? "गुरुजी म्हणून नोंदणी करा" : "Register as a Guruji"}
 
             <ArrowRight
               size={15}

@@ -228,39 +228,45 @@
 
 
 import { ArrowRight, Flower2, UserRound, ShoppingBasket } from "lucide-react";
+import { DOWNLOAD_LINK } from "../siteConfig";
 import { useLanguage } from "../LanguageContext";
 
 const services = [
   {
     id: "book-puja",
     icon: Flower2,
-    title: "Book Puja",
-    mr: "पूजा बुक करा",
+    title: "Home & Family Poojas",
+    mr: "घरगुती व कौटुंबिक पूजा",
     description:
-      "Book a puja online in Nashik and Trimbakeshwar. Choose the puja, date and time that suit your family.",
+      "Book experienced Gurujis for Satyanarayan Pooja, Griha Pravesh, Vastu Shanti, Namkaran, Ganpati Sthapana, Laxmi Poojan, and Rudrabhishek across Nashik.",
     mrDescription:
-      "नाशिक आणि त्र्यंबकेश्वर येथे ऑनलाइन पूजा बुक करा. आपल्या सोयीनुसार पूजा, तारीख आणि वेळ निवडा.",
+      "नाशिकभर सत्यनारायण पूजा, गृहप्रवेश, वास्तुशांती, नामकरण, गणपती स्थापना, लक्ष्मी पूजन आणि रुद्राभिषेकासाठी अनुभवी गुरुजी बुक करा.",
+    button: "Explore Poojas",
+    mrButton: "पूजा पहा",
   },
   {
     id: "book-guruji",
     icon: UserRound,
-    title: "Book Guruji",
-    mr: "गुरुजी बुक करा",
+    title: "Trimbakeshwar & Dosha Vidhis",
+    mr: "त्र्यंबकेश्वर व दोष विधी",
     description:
-      "Find and book an experienced Guruji for your religious ceremonies and family occasions.",
+      "Connect with verified Trimbakeshwar and Panchavati purohits for Kaal Sarp Dosh, Narayan Nagbali, Tripindi Shraddh, and ancestral rites.",
     mrDescription:
-      "आपल्या धार्मिक विधी आणि कौटुंबिक मंगलकार्यांसाठी अनुभवी गुरुजी शोधा आणि बुक करा.",
+      "कालसर्प दोष, नारायण नागबळी, त्रिपिंडी श्राद्ध आणि पितृ विधींसाठी त्र्यंबकेश्वर व पंचवटीतील पडताळणी केलेल्या पुरोहितांशी संपर्क साधा.",
+    button: "Compare Gurujis",
+    mrButton: "गुरुजींची तुलना करा",
   },
   {
     id: "puja-samagri",
     icon: ShoppingBasket,
-    title: "Puja Samagri",
-    mr: "पूजा साहित्य",
-    optional: true,
+    title: "Pooja Samagri (Optional Add-On)",
+    mr: "पूजा साहित्य (ऐच्छिक)",
     description:
-      "Need puja samagri too? Add it to your booking and we will provide the items required for your puja.",
+      "Want a hassle-free ritual? Choose \"With Samagri\" while booking to get a complete, guruji-verified checklist or doorstep Samagri arrangement.",
     mrDescription:
-      "पूजा साहित्यही हवे आहे? बुकिंगसोबत ते निवडा, पूजेसाठी लागणारे साहित्य आम्ही उपलब्ध करून देऊ.",
+      "विनाझंझट विधी हवा आहे? बुकिंग करताना \"साहित्यासह\" निवडा आणि गुरुजींनी तपासलेली संपूर्ण यादी किंवा घरपोच साहित्याची सोय मिळवा.",
+    button: "View Samagri Option",
+    mrButton: "साहित्याचा पर्याय पहा",
   },
 ];
 
@@ -280,14 +286,12 @@ const Services = () => {
           id="services-heading"
           className={`!m-0 !text-[28px] !font-extrabold !leading-snug !text-[#3A2015] sm:!text-[36px] ${font}`}
         >
-          {isMarathi ? "आमच्या सेवा" : "Our Puja Services in Nashik"}
+          {isMarathi ? "नाशिक आणि त्र्यंबकेश्वरमधील आमच्या पूजा सेवा" : "Our Pooja Services in Nashik & Trimbakeshwar"}
         </h2>
         <p
           className={`!mx-auto !mb-0 !mt-3 max-w-[620px] text-[15px] leading-7 text-[#5E4838] ${font}`}
         >
-          {isMarathi
-            ? "पूजा, गुरुजी आणि पूजा साहित्य – सर्व काही एकाच ठिकाणी."
-            : "Puja booking, Guruji booking and puja samagri, all in one place with My Guruji."}
+          {isMarathi ? "रोजच्या घरगुती विधींपासून विशेष वैदिक विधींपर्यंत — सर्व काही माझे गुरुजीवर एकाच ठिकाणी बुक करा." : "From daily household rituals to specialized Vedic vidhis—book everything in one place with My Guruji."}
         </p>
 
         <div className="mt-12 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#EADBC8]">
@@ -299,20 +303,15 @@ const Services = () => {
               <h3 className={`!mb-0 !mt-5 !text-xl !font-bold !text-[#3A2015] ${font}`}>
                 {isMarathi ? service.mr : service.title}
               </h3>
-              {service.optional && (
-                <span className={`mt-2 rounded-full bg-[#F3E0C8] px-3 py-0.5 text-[11px] font-bold text-[#934B1D] ${font}`}>
-                  {isMarathi ? "ऐच्छिक" : "Optional"}
-                </span>
-              )}
               <p className={`!mb-5 !mt-3 flex-1 text-sm leading-7 text-[#5E4838] ${font}`}>
                 {isMarathi ? service.mrDescription : service.description}
               </p>
               <a
-                href="#app-showcase"
-                aria-label={`${isMarathi ? "ॲपवर बुक करा" : "Book on the app"}: ${isMarathi ? service.mr : service.title}`}
+                href={DOWNLOAD_LINK}
+                aria-label={isMarathi ? service.mrButton : service.button}
                 className={`inline-flex items-center gap-2 text-[13px] font-bold !text-[#A05D22] transition-all group-hover:gap-3 ${font}`}
               >
-                {isMarathi ? "ॲपवर बुक करा" : "Book on the app"}
+                {isMarathi ? service.mrButton : service.button}
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
             </article>
