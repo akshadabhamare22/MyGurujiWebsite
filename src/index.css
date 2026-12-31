@@ -235,3 +235,66 @@ h3):not(.logo-mr) {
 html[lang="mr"] footer .logo-mr {
     -webkit-text-stroke-width: 0.4px;
 }
+
+
+/* ==========================================
+   CONTACT FORM INPUTS — NORMAL CLEAN LOOK
+========================================== */
+
+.contact-input {
+    background-color: #FBF6EE !important;
+    /* normal हलका क्रीम */
+    color: #3A241A !important;
+    /* लिहिलेला text गडद */
+    border: 1px solid #E0CFB5 !important;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-input::placeholder {
+    color: #9C8B7B !important;
+}
+
+.contact-input:hover {
+    border-color: #C9B18F !important;
+}
+
+.contact-input:focus {
+    background-color: #FFFFFF !important;
+    border-color: #A86B32 !important;
+    box-shadow: 0 0 0 2px rgba(168, 107, 50, 0.15);
+}
+
+
+/* ---------- AUTOFILL FIX (Chrome / Edge / Safari) ---------- */
+
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus,
+.contact-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #FBF6EE inset !important;
+    box-shadow: 0 0 0 1000px #FBF6EE inset !important;
+    -webkit-text-fill-color: #3A241A !important;
+    caret-color: #3A241A;
+    border: 1px solid #E0CFB5 !important;
+    transition: background-color 9999s ease-out 0s;
+}
+
+
+/* Firefox autofill */
+
+.contact-input:autofill {
+    background-color: #FBF6EE !important;
+    color: #3A241A !important;
+}
+
+
+/* जुना grey/blue background असलेला कोणताही class override करा */
+
+input[name="name"],
+input[name="mobile"],
+input[name="email"],
+textarea[name="message"] {
+    background-color: #FBF6EE !important;
+    color: #3A241A !important;
+}
