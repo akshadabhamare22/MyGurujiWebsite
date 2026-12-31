@@ -1,5 +1,6 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
+@import "tailwindcss";
 :root {
     --text: #6b6375;
     --text-h: #08060d;
@@ -106,4 +107,84 @@ code {
     line-height: 135%;
     padding: 4px 8px;
     background: var(--code-bg);
+}
+/* Logo text fonts (navbar and footer) */
+@font-face {
+    font-family: 'AMS Kartik';
+    src: url('/fonts/AMSKartik.ttf') format('truetype');
+    font-display: swap;
+}
+
+.logo-en {
+    font-family: 'Kaushan Script', cursive !important;
+    font-weight: 400 !important;
+}
+
+.logo-mr {
+    font-family: 'AMS Kartik', 'Yatra One', serif !important;
+    font-weight: 400 !important;
+}
+
+/* Marathi: use Gotu on every page (the logo keeps its own font) */
+html[lang="mr"] body,
+html[lang="mr"] body *:not(.logo-mr) {
+    font-family: 'Gotu', 'Mukta', sans-serif !important;
+    /* Gotu has one weight, so the browser draws the bold text */
+    font-synthesis: weight style;
+}
+
+/* Gotu is taller, so headings need room for matras */
+html[lang="mr"] h1:not(.logo-mr),
+html[lang="mr"] h2:not(.logo-mr) {
+    line-height: 1.5 !important;
+}
+
+/* Marathi: make all text a little bolder. Change 0.3px to adjust (0.2px lighter, 0.4px bolder) */
+html[lang="mr"] body {
+    -webkit-text-stroke-width: 0.3px;
+}
+
+html[lang="mr"] .logo-mr {
+    -webkit-text-stroke-width: 0;
+}
+
+/* Marathi: keep bold text a little lighter (normal text stays as it is) */
+html[lang="mr"] body :is(.font-semibold, .font-bold, .font-extrabold, strong, b):not(.logo-mr) {
+    -webkit-text-stroke-width: 0px;
+}
+
+html[lang="mr"] body :is(h1, h2, h3):not(.logo-mr) {
+    -webkit-text-stroke-width: 0.1px;
+}
+
+/* Bold text a little lighter on the whole website, except the hero section (#home).
+   Kept in "@layer base" so that it also overrides Tailwind's "!font-bold" classes. */
+@layer base {
+    body :is(.font-extrabold, .\!font-extrabold):not(#home *, .logo-en, .logo-mr) {
+        font-weight: 700 !important;
+    }
+
+    body :is(.font-bold, .\!font-bold, strong, b):not(#home *, .logo-en, .logo-mr) {
+        font-weight: 600 !important;
+    }
+
+    body .font-semibold:not(#home *) {
+        font-weight: 500 !important;
+    }
+
+    /* Marathi (Gotu): replace the browser's heavy fake bold with a softer outline */
+    html[lang="mr"] body :is(h1, h2, h3, strong, b, .font-semibold, .font-bold, .font-extrabold, .\!font-bold, .\!font-extrabold):not(#home *, .logo-mr),
+    html[lang="mr"] body :is(h1, h2, h3, strong, b, .font-semibold, .font-bold, .font-extrabold, .\!font-bold, .\!font-extrabold):not(#home *, .logo-mr) * {
+        font-synthesis: style !important;
+        -webkit-text-stroke-width: 0.4px !important;
+    }
+}
+
+/* Navbar Marathi logo: a little less bold. Change 0.3px: lower = lighter, higher = bolder */
+@layer base {
+    html[lang="mr"] header h1.logo-mr {
+        font-weight: 400 !important;
+        font-synthesis: style !important;
+        -webkit-text-stroke-width: 0.3px !important;
+    }
 }
