@@ -3,7 +3,7 @@ import { useLanguage } from "../LanguageContext";
 
 const UPDATED = "30 December 2026";
 const COMPANY = "My Guruji";
-const EMAIL = "info@myguruji.com";
+const EMAIL = "myguruji.nashik@gmail.com";
 const privacy = {
   title: "Privacy Policy",
   mr: "गोपनीयता धोरण",
@@ -20,13 +20,69 @@ const privacy = {
   ],
 };
 
-const toId = (heading) => heading.toLowerCase().replace(/[^a-z]+/g, "-");
+const introMr = "माझे गुरुजी वेबसाइट आणि मोबाईल ॲपद्वारे कोणती वैयक्तिक माहिती गोळा करते, का करते आणि तुमच्याकडे कोणते पर्याय आहेत हे हे धोरण स्पष्ट करते.";
+const sectionsMr = [
+  [
+    "आम्ही गोळा करत असलेली माहिती",
+    [
+      "कुटुंबे: मोबाईल क्रमांक, नाव, पत्ता, नकाशावरील स्थान, बुकिंग तपशील, भाषेची निवड, चॅट संदेश आणि अभिप्राय.",
+      "गुरुजी: नाव, फोटो, मोबाईल क्रमांक, अनुभव, पाठशाळा, भाषा, सेवा क्षेत्रे, शुल्क, उपलब्धता, आधार आणि प्रमाणपत्रे.",
+      "पेमेंट: व्यवहाराचा तपशील आणि स्थिती. UPI किंवा कार्डची माहिती पेमेंट सेवा पुरवठादार हाताळतो.",
+      "वेबसाइट आणि सहाय्य: संपर्क फॉर्मद्वारे पाठवलेली माहिती आणि IP पत्ता व ब्राउझरचा प्रकार यांसारखी मूलभूत तांत्रिक माहिती."
+    ]
+  ],
+  [
+    "आम्ही माहिती कशी वापरतो",
+    [
+      "साइन इन, गुरुजींची पडताळणी, बुकिंग व्यवस्थापन, पेमेंट व परतावा, सूचना पाठवणे, सहाय्य, फसवणूक रोखणे आणि कायदेशीर कर्तव्ये पार पाडणे यासाठी.",
+      "तुमच्या संमतीने किंवा कायद्याने परवानगी असल्याप्रमाणे आम्ही माहितीवर प्रक्रिया करतो."
+    ]
+  ],
+  [
+    "माहिती कोणाला दिली जाते",
+    [
+      "बुकिंगमधील कुटुंब आणि गुरुजींना पूजेच्या पत्त्यासह आवश्यक तपशील दिसतात. बुकिंगपूर्वी फोन क्रमांक लपवलेले असतात आणि बुकिंगनंतरचे कॉल मास्क केलेले असतात.",
+      "पेमेंट, SMS, WhatsApp, कॉलिंग, नकाशे आणि होस्टिंग सेवा पुरवठादारांना फक्त आवश्यक माहिती मिळते.",
+      "कायद्याने आवश्यक असल्यास आम्ही माहिती उघड करू शकतो. आम्ही तुमची वैयक्तिक माहिती विकत नाही."
+    ]
+  ],
+  [
+    "आधार कागदपत्रे",
+    [
+      "आधारचा वापर फक्त गुरुजींच्या ओळख पडताळणीसाठी होतो. तो फक्त अधिकृत कर्मचाऱ्यांना दिसतो आणि कुटुंबांना कधीही दाखवला जात नाही. गुरुजी क्रमांकाचे पहिले आठ अंक झाकू शकतात."
+    ]
+  ],
+  [
+    "साठवणूक आणि सुरक्षा",
+    [
+      "वरील हेतूंसाठी आवश्यक किंवा कायद्याने आवश्यक तेवढाच काळ आम्ही माहिती ठेवतो आणि नंतर हटवतो.",
+      "आम्ही योग्य सुरक्षा उपाय वापरतो, पण कोणतीही प्रणाली पूर्णपणे सुरक्षित नसते. माहितीच्या उल्लंघनाची नोंद आम्ही कायद्यानुसार करू."
+    ]
+  ],
+  [
+    "तुमचे हक्क",
+    [
+      "तुम्ही तुमची माहिती पाहणे, दुरुस्त करणे किंवा हटवणे, संमती मागे घेणे, खाते बंद करणे किंवा तुमच्या वतीने कोणाची नियुक्ती करणे याची विनंती करू शकता. myguruji.nashik@gmail.com वर ईमेल करा.",
+      "पेमेंट नोंदींसारख्या काही नोंदी कायद्याने आवश्यक असल्यास ठेवल्या जाऊ शकतात.",
+      "खाते आणि माहिती हटवण्यासाठी या वेबसाइटवरील /delete-account पेजला भेट द्या."
+    ]
+  ],
+  [
+    "बदल आणि तक्रारी",
+    [
+      "आम्ही हे धोरण अद्ययावत करू शकतो आणि नवीन तारीख वर दाखवू. गोपनीयतेविषयी तक्रारी आमच्या तक्रार निवारण अधिकाऱ्यांना myguruji.nashik@gmail.com वर पाठवा. तक्रारीचे निराकरण न झाल्यास कायद्यानुसार भारतीय डेटा संरक्षण मंडळाकडे दाद मागता येते."
+    ]
+  ]
+];
+
+const toId = (index) => `privacy-${index}`;
 
 const PrivacyPolicy = () => {
   const { language } = useLanguage();
   const isMarathi = language === "mr";
   const marathiFont = isMarathi ? "font-['Mukta']" : "";
-  const [active, setActive] = useState(toId(privacy.sections[0][0]));
+  const sections = isMarathi ? sectionsMr : privacy.sections;
+  const [active, setActive] = useState(toId(0));
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -34,10 +90,10 @@ const PrivacyPolicy = () => {
 
     // Highlight the section that is currently on screen
     const onScroll = () => {
-      let current = toId(privacy.sections[0][0]);
-      privacy.sections.forEach(([heading]) => {
-        const el = document.getElementById(toId(heading));
-        if (el && el.getBoundingClientRect().top <= 160) current = toId(heading);
+      let current = toId(0);
+      privacy.sections.forEach((_, i) => {
+        const el = document.getElementById(toId(i));
+        if (el && el.getBoundingClientRect().top <= 160) current = toId(i);
       });
       setActive(current);
     };
@@ -56,13 +112,13 @@ const PrivacyPolicy = () => {
 
   const contents = (
     <ul className="space-y-1">
-      {privacy.sections.map(([heading]) => (
+      {sections.map(([heading], i) => (
         <li key={heading}>
           <button
             type="button"
-            onClick={() => goTo(toId(heading))}
+            onClick={() => goTo(toId(i))}
             className={`w-full border-l-2 py-1.5 pl-3 text-left text-[13px] leading-5 transition-colors ${
-              active === toId(heading)
+              active === toId(i)
                 ? "border-[#A05D22] font-bold text-[#A05D22]"
                 : "border-[#EADBC8] text-[#6B4633] hover:text-[#A05D22]"
             }`}
@@ -83,21 +139,16 @@ const PrivacyPolicy = () => {
           {isMarathi ? privacy.mr : privacy.title}
         </h1>
         <p className="!mx-auto !mb-0 !mt-2 max-w-[620px] text-center text-sm leading-6 text-[#E9DACB] sm:text-[15px]">
-          {privacy.intro}
+          {isMarathi ? introMr : privacy.intro}
         </p>
-        <p className="!mb-0 !mt-1 text-center text-xs text-[#C9B29E]">Last updated: {UPDATED}</p>
-        {isMarathi && (
-          <p className="mt-2 font-['Mukta'] text-sm text-[#F5D9A8]">
-            हा दस्तऐवज सध्या फक्त इंग्रजीत उपलब्ध आहे.
-          </p>
-        )}
+        <p className="!mb-0 !mt-1 text-center text-xs text-[#C9B29E]">{isMarathi ? "शेवटचा बदल" : "Last updated"}: {UPDATED}</p>
       </header>
 
       <div className="mx-auto grid max-w-[1100px] gap-8 px-5 py-10 lg:grid-cols-[240px_1fr] lg:gap-14 lg:py-14">
         <aside>
           <details className="rounded-xl border border-[#EADBC8] bg-white p-4 lg:hidden">
             <summary className="cursor-pointer text-sm font-bold text-[#3A2015]">
-              On this page
+              {isMarathi ? "या पेजवर" : "On this page"}
             </summary>
             <div className="mt-3">{contents}</div>
           </details>
@@ -105,10 +156,10 @@ const PrivacyPolicy = () => {
         </aside>
 
         <article className="min-w-0">
-          {privacy.sections.map(([heading, points], index) => (
+          {sections.map(([heading, points], index) => (
             <section
               key={heading}
-              id={toId(heading)}
+              id={toId(index)}
               className="scroll-mt-[113px] border-b border-[#EADBC8] py-7 first:pt-0 last:border-b-0"
             >
               <h2 className="!m-0 !mb-4 flex items-center gap-3 !text-xl !font-bold !text-[#3A2015]">

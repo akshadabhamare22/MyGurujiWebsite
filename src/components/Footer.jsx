@@ -102,8 +102,7 @@ const Footer = () => {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 py-7 sm:px-8 sm:py-8 md:px-10 lg:px-12">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 gap-8 border-b border-[#D4B477]/20 pb-7 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 lg:grid-cols-4 lg:gap-8">
-          {/* Brand Column */}
+        <div className="grid grid-cols-1 gap-8 border-b border-[#D4B477]/20 pb-7 text-left sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 lg:grid-cols-4 lg:gap-8">          {/* Brand Column */}
           <div className="min-w-0">
             <a href="#home" className="mb-3 inline-flex items-center gap-2">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FFF4E5]">
@@ -116,9 +115,8 @@ const Footer = () => {
 
               <div>
                 <h2
-                  className={`text-lg font-bold leading-[1.4] text-[#F5D9A8] ${
-                    isMarathi ? "logo-mr" : "logo-en"
-                  }`}
+                  className={`text-lg font-bold leading-[1.4] !text-white ${isMarathi ? "logo-mr" : "logo-en"
+                    }`}
                 >
                   {isMarathi ? "माझे गुरुजी" : "My Guruji"}
                 </h2>
@@ -207,77 +205,77 @@ const Footer = () => {
             </ul>
           </div>
 
-       {/* Contact Column */}
-<div className="min-w-0 text-left">
-  <h3
-    className={`mb-4 text-sm font-bold text-[#F5D9A8] ${marathiHeading}`}
-  >
-    {isMarathi ? "संपर्क साधा" : "Get In Touch"}
-  </h3>
+          {/* Contact Column */}
+          <div className="min-w-0 text-left">
+            <h3
+              className={`mb-4 text-sm font-bold text-[#F5D9A8] ${marathiHeading}`}
+            >
+              {isMarathi ? "संपर्क साधा" : "Get In Touch"}
+            </h3>
 
-  <ul className="space-y-4">
-    {/* Phone */}
-    <li className="flex items-start gap-3 text-left">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
-        <Phone size={14} />
-      </div>
-      <div className="min-w-0 flex-1 text-left">
-        <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
-          {isMarathi ? "फोन" : "Phone"}
-        </p>
-        <a
-          href="tel:+91XXXXXXXXXX"
-          className="block break-all text-xs font-semibold text-[#F1DFCB] hover:text-[#F5D9A8]"
-        >
-          +91 XXXXX XXXXX
-        </a>
-      </div>
-    </li>
+            <ul className="space-y-4">
+              {/* Phone */}
+              <li className="flex items-start gap-3 text-left">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
+                  <Phone size={14} />
+                </div>
+                <div className="min-w-0 flex-1 text-left">
+                  <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
+                    {isMarathi ? "फोन" : "Phone"}
+                  </p>
+                  <a
+                    href="tel:+91XXXXXXXXXX"
+                    className="block break-all text-xs font-semibold text-[#F1DFCB] hover:text-[#F5D9A8]"
+                  >
+                    +91 XXXXX XXXXX
+                  </a>
+                </div>
+              </li>
 
-    {/* Email */}
-    <li className="flex items-start gap-3 text-left">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
-        <Mail size={14} />
-      </div>
-      <div className="min-w-0 flex-1 text-left">
-        <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
-          {isMarathi ? "ईमेल" : "Email"}
-        </p>
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=myguruji.nashik@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block break-all text-xs font-semibold text-[#F1DFCB] hover:text-[#F5D9A8]"
-        >
-          myguruji.nashik@gmail.com
-        </a>
-      </div>
-    </li>
+              {/* Email */}
+              <li className="flex items-start gap-3 text-left">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
+                  <Mail size={14} />
+                </div>
+                <div className="min-w-0 flex-1 text-left">
+                  <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
+                    {isMarathi ? "ईमेल" : "Email"}
+                  </p>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=myguruji.nashik@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block break-all text-xs font-semibold text-[#F1DFCB] hover:text-[#F5D9A8]"
+                  >
+                    myguruji.nashik@gmail.com
+                  </a>
+                </div>
+              </li>
 
-    {/* Location */}
-    <li className="flex items-start gap-3 text-left">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
-        <MapPin size={14} />
-      </div>
-      <div className="min-w-0 flex-1 text-left">
-        <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
-          {isMarathi ? "ठिकाण" : "Location"}
-        </p>
-        <p className={`text-xs font-semibold text-[#F1DFCB] ${marathiFont}`}>
-          {isMarathi ? "नाशिक, महाराष्ट्र" : "Nashik, Maharashtra"}
-        </p>
-      </div>
-    </li>
-  </ul>
+              {/* Location */}
+              <li className="flex items-start gap-3 text-left">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4B477]/30 bg-[#D4B477]/10 text-[#D4B477]">
+                  <MapPin size={14} />
+                </div>
+                <div className="min-w-0 flex-1 text-left">
+                  <p className={`mb-1 text-[10px] text-[#D6C3B2] ${marathiFont}`}>
+                    {isMarathi ? "ठिकाण" : "Location"}
+                  </p>
+                  <p className={`text-xs font-semibold text-[#F1DFCB] ${marathiFont}`}>
+                    {isMarathi ? "नाशिक, महाराष्ट्र" : "Nashik, Maharashtra"}
+                  </p>
+                </div>
+              </li>
+            </ul>
 
-  <a
-    href="#contact"
-    className={`mt-5 inline-flex items-center gap-2 rounded-full border border-[#D4B477]/50 px-4 py-2 text-xs font-bold text-[#F5D9A8] transition-all duration-300 hover:bg-[#D4B477] hover:text-[#3A241A] ${marathiFont}`}
-  >
-    {isMarathi ? "संपर्क साधा" : "Contact Us"}
-    <ArrowUpRight size={14} />
-  </a>
-</div>
+            <a
+              href="#contact"
+              className={`mt-5 inline-flex items-center gap-2 rounded-full border border-[#D4B477]/50 px-4 py-2 text-xs font-bold text-[#F5D9A8] transition-all duration-300 hover:bg-[#D4B477] hover:text-[#3A241A] ${marathiFont}`}
+            >
+              {isMarathi ? "संपर्क साधा" : "Contact Us"}
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
         </div>
 
         {/* Legal Links */}

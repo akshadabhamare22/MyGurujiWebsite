@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../LanguageContext";
 import {
   Phone,
   Mail,
@@ -9,6 +10,8 @@ import {
 } from "lucide-react";
 
 export default function Contact() {
+  const isMarathi = useLanguage().language === "mr";
+  const tr = (en, mr) => (isMarathi ? mr : en);
   const [form, setForm] = useState({
     name: "",
     mobile: "",
@@ -36,10 +39,10 @@ export default function Contact() {
         {/* Heading */}
         <div className="mb-10 text-center">
           <h2 className="text-2xl font-bold text-[#3A241A] sm:text-3xl">
-            Contact Us
+            {tr("Contact Us", "संपर्क साधा")}
           </h2>
           <p className="mt-2 text-sm text-[#6B5A4E]">
-            and we&apos;ll be happy to help.
+            {tr("and we'll be happy to help.", "आम्हाला मदत करायला आनंद होईल.")}
           </p>
         </div>
 
@@ -50,16 +53,15 @@ export default function Contact() {
             <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-white/10" />
 
             <p className="text-center text-[10px] font-semibold tracking-[2px] text-[#E8C994]">
-              LET&apos;S CONNECT
+              {tr("LET'S CONNECT", "आमच्याशी जोडले जा")}
             </p>
 
             <h3 className="mt-2 text-center text-2xl font-bold">
-              We&apos;re Here to Help You.
+              {tr("We're Here to Help You.", "आम्ही तुमच्या मदतीसाठी आहोत.")}
             </h3>
 
             <p className="mx-auto mt-2 max-w-xs text-center text-xs leading-relaxed text-white/75">
-              Reach out to us for enquiries, suggestions or assistance with our
-              services.
+              {tr("Reach out to us for enquiries, suggestions or assistance with our services.", "चौकशी, सूचना किंवा आमच्या सेवांसंबंधी मदतीसाठी आमच्याशी संपर्क साधा.")}
             </p>
 
             <ul className="mt-8 space-y-5">
@@ -69,7 +71,7 @@ export default function Contact() {
                   <Phone size={15} />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[11px] text-white/70">Phone Number</p>
+                  <p className="text-[11px] text-white/70">{tr("Phone Number", "फोन नंबर")}</p>
                   <p className="break-all text-sm font-semibold text-white">
                     +91 XXXXX XXXXX
                   </p>
@@ -82,7 +84,7 @@ export default function Contact() {
                   <Mail size={15} />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[11px] text-white/70">Email Address</p>
+                  <p className="text-[11px] text-white/70">{tr("Email Address", "ईमेल पत्ता")}</p>
                   <a
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=myguruji.nashik@gmail.com"
                     target="_blank"
@@ -100,9 +102,9 @@ export default function Contact() {
                   <MapPin size={15} />
                 </div>
                 <div className="min-w-0 flex-1 text-left">
-                  <p className="text-[11px] text-white/70">Our Location</p>
+                  <p className="text-[11px] text-white/70">{tr("Our Location", "आमचे स्थान")}</p>
                   <p className="text-sm font-semibold text-white">
-                    Nashik, Maharashtra, India
+                    {tr("Nashik, Maharashtra, India", "नाशिक, महाराष्ट्र, भारत")}
                   </p>
                 </div>
               </li>
@@ -113,10 +115,10 @@ export default function Contact() {
                 <Clock size={16} className="mt-0.5 shrink-0 text-[#F5D9A8]" />
                 <div className="text-left">
                   <p className="text-xs font-semibold text-white">
-                    We&apos;re Available
+                    {tr("We're Available", "आम्ही उपलब्ध आहोत")}
                   </p>
                   <p className="text-[11px] text-white/70">
-                    Contact us for your enquiries.
+                    {tr("Contact us for your enquiries.", "चौकशीसाठी आमच्याशी संपर्क साधा.")}
                   </p>
                 </div>
               </div>
@@ -127,10 +129,10 @@ export default function Contact() {
           <div className="px-6 py-10 sm:px-10">
             <div className="mb-7 text-center">
               <h3 className="text-xl font-bold text-[#3A241A] sm:text-2xl">
-                Send Us a Message
+                {tr("Send Us a Message", "आम्हाला संदेश पाठवा")}
               </h3>
               <p className="mt-1 text-xs text-[#6B5A4E]">
-                Fill in the details below and we&apos;ll get back to you.
+                {tr("Fill in the details below and we'll get back to you.", "खालील माहिती भरा, आम्ही तुमच्याशी संपर्क करू.")}
               </p>
             </div>
 
@@ -138,7 +140,7 @@ export default function Contact() {
               {/* Name */}
               <div className="text-left">
                 <label className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
-                  Your Name *
+                  {tr("Your Name *", "तुमचे नाव *")}
                 </label>
                 <input
                   type="text"
@@ -146,7 +148,7 @@ export default function Contact() {
                   value={form.name}
                   onChange={handleChange}
                   required
-                  placeholder="Enter your full name"
+                  placeholder={tr("Enter your full name", "तुमचे पूर्ण नाव लिहा")}
                   className="contact-input w-full rounded-xl px-4 py-3 text-sm"
                 />
               </div>
@@ -155,7 +157,7 @@ export default function Contact() {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="text-left">
                   <label className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
-                    Mobile Number *
+                    {tr("Mobile Number *", "मोबाईल क्रमांक *")}
                   </label>
                   <input
                     type="tel"
@@ -163,21 +165,21 @@ export default function Contact() {
                     value={form.mobile}
                     onChange={handleChange}
                     required
-                    placeholder="Enter mobile number"
+                    placeholder={tr("Enter mobile number", "मोबाईल क्रमांक लिहा")}
                     className="contact-input w-full rounded-xl px-4 py-3 text-sm"
                   />
                 </div>
 
                 <div className="text-left">
                   <label className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
-                    Email Address
+                    {tr("Email Address", "ईमेल पत्ता")}
                   </label>
                   <input
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="Enter email address"
+                    placeholder={tr("Enter email address", "ईमेल पत्ता लिहा")}
                     className="contact-input w-full rounded-xl px-4 py-3 text-sm"
                   />
                 </div>
@@ -186,7 +188,7 @@ export default function Contact() {
               {/* Message */}
               <div className="text-left">
                 <label className="mb-1.5 block text-xs font-semibold text-[#3A241A]">
-                  Your Message *
+                  {tr("Your Message *", "तुमचा संदेश *")}
                 </label>
                 <textarea
                   name="message"
@@ -194,7 +196,7 @@ export default function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   required
-                  placeholder="Write your message..."
+                  placeholder={tr("Write your message...", "तुमचा संदेश लिहा...")}
                   className="contact-input w-full resize-none rounded-xl px-4 py-3 text-sm"
                 />
               </div>
@@ -205,7 +207,7 @@ export default function Contact() {
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#A86B32] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#8C5626]"
               >
                 <MessageCircle size={16} />
-                Send via WhatsApp
+                {tr("Send via WhatsApp", "WhatsApp वर पाठवा")}
                 <ArrowRight size={16} />
               </button>
 
