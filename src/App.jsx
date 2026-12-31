@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { LanguageProvider } from "./LanguageContext";
 import Navbar from "./components/Navbar";
@@ -6,10 +5,17 @@ import Home from "./pages/Home";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Footer from "./components/Footer";
+import RefundPolicy from "./pages/RefundPolicy";
+import DeleteAccount from "./pages/DeleteAccount";
+import ContactPage from "./pages/ContactPage";
 
 const legalPages = {
   "/terms-and-conditions": TermsAndConditions,
   "/privacy-policy": PrivacyPolicy,
+  "/terms": TermsAndConditions,
+  "/refund-policy": RefundPolicy,
+  "/delete-account": DeleteAccount,
+  "/contact": ContactPage,
 };
 
 const getPath = () =>
