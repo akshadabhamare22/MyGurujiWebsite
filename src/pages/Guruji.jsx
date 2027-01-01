@@ -189,7 +189,7 @@ const points = [
             href={GURUJI_REGISTER_LINK}
             className={`group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A05D22] to-[#B87532] px-5 py-2.5 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(160,93,34,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(160,93,34,0.35)] ${marathiFont}`}
           >
-            {isMarathi ? "गुरुजी म्हणून नोंदणी करा" : "Register as a Guruji"}
+            {isMarathi ? "गुरुजी म्हणून नोंदणी करा" : "Download App"}
 
             <ArrowRight
               size={15}
